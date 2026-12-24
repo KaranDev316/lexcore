@@ -77,6 +77,12 @@ and records the licence and attribution. Open an issue first to agree the id sch
   (Reservoir reads `v*` tags as releases). Maintainers create them; never push a tag in a pull
   request.
 
+- Corpus releases have tags `corpus-YYYY.M.N` (for example `corpus-2026.12.0`; `N` counts from 0
+  within the month), separate from the library version. Maintainers create them too, on a commit of
+  `main`: `git tag corpus-2026.12.0 && git push origin corpus-2026.12.0`. The `Corpus release`
+  workflow then verifies the corpus and publishes it as a tarball, with its `corpus_digest`
+  ([SEMANTICS.md](SEMANTICS.md#manifest)) in the release notes.
+
 ## Bumping the Lean toolchain
 
 One pull request, within a week of a stable Lean release (stable only, never an `-rc`):
